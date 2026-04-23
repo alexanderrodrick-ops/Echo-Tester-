@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTest Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Year 11 Economics Study Builder</p>
+        <h1>Turn syllabus dot points into tests, flashcards, revision plans, and self-marking practice.</h1>
+        <p class="hero-text">
+          Built for Year 11 Economics. Paste or upload syllabus content, choose question styles, generate model answers,
+          and paste your own response to get quick rubric-based feedback.
+        </p>
+      </div>
+      <div class="hero-card">
+        <h2>What it does</h2>
+        <ul>
+          <li>Summarises syllabus dot points into a focused test</li>
+          <li>Lets you choose multiple choice, short answer, or essay</li>
+          <li>Creates example answers and marking criteria</li>
+          <li>Builds flashcards and a revision plan</li>
+          <li>Gives AI-style improvement feedback on your written response</li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel input-panel">
+        <div class="section-heading">
+          <p class="kicker">1. Add syllabus content</p>
+          <h2>Upload or paste your Year 11 Economics syllabus</h2>
+        </div>
+
+        <label class="file-drop" for="fileInput">
+          <input id="fileInput" type="file" accept=".txt,.md,.csv,.doc,.docx,.pdf">
+          <span>Upload syllabus notes, a text file, or copied dot points</span>
+          <small>Best with plain text. If a file cannot be read in the browser, paste the content below instead.</small>
+        </label>
+
+        <label class="field-label" for="syllabusInput">Syllabus content</label>
+        <textarea id="syllabusInput" rows="12" placeholder="Example:
+- Explain the basic economic problem of scarcity and choice
+- Investigate the role of consumers, businesses and governments in the economy
+- Examine how markets determine prices
+- Analyse the impact of inflation, unemployment and economic growth"></textarea>
+
+        <div class="section-heading compact">
+          <p class="kicker">2. Choose output</p>
+          <h2>Set the test style</h2>
+        </div>
+
+        <div class="grid two">
+          <label class="field">
+            <span>Question type</span>
+            <select id="questionType">
+              <option value="mixed">Mixed</option>
+              <option value="multiple-choice">Multiple choice</option>
+              <option value="short-answer">Short answer</option>
+              <option value="essay">Essay</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Difficulty</span>
+            <select id="difficulty">
+              <option value="standard">Year 11 standard</option>
+              <option value="foundation">Foundation review</option>
+              <option value="advanced">Extension challenge</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid three">
+          <label class="field">
+            <span>Number of questions</span>
+            <input id="questionCount" type="number" min="3" max="20" value="8">
+          </label>
+
+          <label class="field">
+            <span>Focus area</span>
+            <input id="focusArea" type="text" placeholder="Markets, scarcity, government policy">
+          </label>
+
+          <label class="field">
+            <span>Target audience</span>
+            <input id="targetAudience" type="text" value="Year 11 Economics student">
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <label><input id="includeAnswers" type="checkbox" checked> Include example answers</label>
+          <label><input id="includeFlashcards" type="checkbox" checked> Include flashcards</label>
+          <label><input id="includePlan" type="checkbox" checked> Include revision plan</label>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" class="primary">Generate Study Pack</button>
+          <button id="loadExampleBtn" class="secondary">Load Year 11 Economics Example</button>
+        </div>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="section-heading">
+          <p class="kicker">3. Study pack</p>
+          <h2>Generated test and revision tools</h2>
+        </div>
+
+        <div id="overviewCard" class="overview-card empty-state">
+          Add syllabus content and generate your first test.
+        </div>
+
+        <div class="output-tabs">
+          <button class="tab active" data-tab="testOutput">Test</button>
+          <button class="tab" data-tab="flashcardsOutput">Flashcards</button>
+          <button class="tab" data-tab="planOutput">Revision Plan</button>
+          <button class="tab" data-tab="promptOutput">AI Improve Prompt</button>
+        </div>
+
+        <div id="testOutput" class="tab-panel active"></div>
+        <div id="flashcardsOutput" class="tab-panel"></div>
+        <div id="planOutput" class="tab-panel"></div>
+        <div id="promptOutput" class="tab-panel"></div>
+      </section>
+    </main>
+
+    <section class="panel marker-panel">
+      <div class="section-heading">
+        <p class="kicker">4. Self marking</p>
+        <h2>Paste your answer and get feedback</h2>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Choose generated question</span>
+          <select id="questionPicker"></select>
+        </label>
+
+        <label class="field">
+          <span>Answer quality target</span>
+          <select id="markingTone">
+            <option value="balanced">Balanced</option>
+            <option value="strict">Strict teacher</option>
+            <option value="supportive">Supportive coach</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field-label" for="studentAnswer">Your answer</label>
+      <textarea id="studentAnswer" rows="8" placeholder="Type your answer here. The app will compare it with the example answer, key terms, and depth of explanation."></textarea>
+
+      <div class="actions">
+        <button id="markBtn" class="primary">Mark My Answer</button>
+      </div>
+
+      <div id="markingOutput" class="marking-output empty-state">
+        Your feedback will appear here after you generate a study pack and choose a question.
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
